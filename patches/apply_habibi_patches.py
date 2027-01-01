@@ -61,6 +61,12 @@ object DailyUsageStore {
         prefs?.getLong("uid_$uid", 0L) ?: 0L
     }
 
+    fun readBytes(context: Context, uid: Int): Long = synchronized(lock) {
+        if (prefs == null) prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        ensureToday()
+        prefs?.getLong("uid_$uid", 0L) ?: 0L
+    }
+
     private fun ensureToday() {
         val store = prefs ?: return
         val today = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
@@ -180,4 +186,54 @@ private fun AppHeader''',
 @Composable
 private fun AppHeader''')
 
-print("Habibi daily quota patch applied.")
+
+patch("presentation/ui/screens/AppListScreen.kt",
+'''import androidx.compose.ui.unit.dp
+''',
+'''import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalContext
+import kotlinx.coroutines.delay
+import com.habibi.internetmanager.vpn.DailyUsageStore
+''')
+
+patch("presentation/ui/screens/AppListScreen.kt",
+'''    Column(
+        modifier = Modifier.padding(start = 52.dp, end = 4.dp, bottom = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        var quotaText''',
+'''    val context = LocalContext.current
+    var usedTodayBytes by remember(rule.packageName) { mutableStateOf(0L) }
+    LaunchedEffect(rule.packageName) {
+        val uid = runCatching { context.packageManager.getApplicationInfo(rule.packageName, 0).uid }.getOrNull()
+        if (uid != null) {
+            while (true) {
+                usedTodayBytes = DailyUsageStore.readBytes(context, uid)
+                delay(5000)
+            }
+        }
+    }
+    Column(
+        modifier = Modifier.padding(start = 52.dp, end = 4.dp, bottom = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        var quotaText''')
+
+patch("presentation/ui/screens/AppListScreen.kt",
+'''            singleLine = true,
+        )
+        FlowRow(''',
+'''            singleLine = true,
+        )
+        val usedMb = usedTodayBytes / (1024L * 1024L)
+        val remainingMb = if (rule.dailyLimitBytes > 0L) {
+            ((rule.dailyLimitBytes - usedTodayBytes).coerceAtLeast(0L) / (1024L * 1024L))
+        } else null
+        Text(
+            text = if (remainingMb == null) "Used today: $usedMb MB" else "Used today: $usedMb MB · remaining: $remainingMb MB",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        FlowRow(''')
+
+print("Habibi daily quota and usage display patch applied.")
