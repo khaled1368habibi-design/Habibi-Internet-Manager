@@ -25,17 +25,14 @@ jobs:
 
       - name: Get the real VPN throttling engine (GPL-3.0)
         run: |
-          git clone --depth 1 https://github.com/RAN-GAN/app-throttler.git /tmp/app-throttler
-          cd /tmp/app-throttler
-          git checkout 19decc52bab7e7b41d548ffa4fa08db190bfd232
-          cd "$GITHUB_WORKSPACE"
+          git init /tmp/app-throttler
+          git -C /tmp/app-throttler remote add origin https://github.com/RAN-GAN/app-throttler.git
+          git -C /tmp/app-throttler fetch --depth 1 origin 19decc52bab7e7b41d548ffa4fa08db190bfd232
+          git -C /tmp/app-throttler checkout --detach FETCH_HEAD
           rsync -a --exclude='.git' --exclude='.github' --exclude='site' --exclude='README.md' /tmp/app-throttler/ ./
           find app -type f \( -name '*.kt' -o -name '*.xml' -o -name '*.kts' \) -print0 | xargs -0 sed -i \
-            -e 's/com\\.rangandale\\.appthrottler/com.habibi.internetmanager/g' \
+            -e 's/com\.rangandale\.appthrottler/com.habibi.internetmanager/g' \
             -e 's/App Throttler/مدیر اینترنت حبیبی/g'
-          sed -i \
-            -e 's/com.rangandale.appthrottler/com.habibi.internetmanager/g' \
-            -e 's/compileSdk = 34/compileSdk = 34/g' app/build.gradle.kts
 
       - name: Install Android SDK
         run: |
