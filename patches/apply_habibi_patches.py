@@ -243,4 +243,28 @@ patch("vpn/ThrottleVpnService.kt",
         DailyUsageStore.record(FlowRegistry.appTotals())
         val endTimeMs = System.currentTimeMillis()''')
 
+test_path = Path("app/src/test/kotlin/com/rangandale/appthrottler/vpn/flow/DailyQuotaPolicyTest.kt")
+test_path.parent.mkdir(parents=True, exist_ok=True)
+test_path.write_text("""package com.habibi.internetmanager.vpn.flow
+
+import com.habibi.internetmanager.domain.model.AppRule
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+class DailyQuotaPolicyTest {
+    @Test
+    fun blocksAppAtDailyLimit() {
+        val policy = FlowPolicy(mapOf(42 to AppRule("test.app", dailyLimitBytes = 100L)), emptyList()) { 100L }
+        assertEquals("Daily data limit reached", policy.blockReason(42))
+    }
+
+    @Test
+    fun allowsAppBelowDailyLimit() {
+        val policy = FlowPolicy(mapOf(42 to AppRule("test.app", dailyLimitBytes = 100L)), emptyList()) { 99L }
+        assertNull(policy.blockReason(42))
+    }
+}
+""", encoding="utf-8")
+
 print("Habibi daily quota and usage display patch applied.")
