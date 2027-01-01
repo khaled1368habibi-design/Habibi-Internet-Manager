@@ -16,13 +16,13 @@ The engine provides:
 - Pause/block selected apps.
 - Live session traffic statistics and connection diagnostics.
 - Saved profiles and network simulation scenarios.
+- Per-app daily data quota (MB), stored locally and reset at local midnight.
 
 ## Important limitations
 
 - Android permits only one active VPN service at a time. This app cannot run alongside another VPN.
 - VPN forwarding and packet shaping can use additional battery. Actual battery impact must be measured on the target phone.
 - Android's per-app usage reporting can be delayed by the operating system.
-- A configurable daily data quota with automatic blocking is not yet implemented.
 - The APK built by GitHub Actions is a debug build. It must be tested on a physical Samsung Galaxy A34 running Android 17 before it can be described as device-verified.
 
 ## Build
