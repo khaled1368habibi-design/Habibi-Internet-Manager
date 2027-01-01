@@ -5,8 +5,8 @@ import android.app.AppOpsManager
 import android.content.Context
 import android.content.Intent
 import android.net.ConnectivityManager
-import android.net.NetworkStats
-import android.net.NetworkStatsManager
+import android.app.usage.NetworkStats
+import android.app.usage.NetworkStatsManager
 import android.net.VpnService
 import android.os.Bundle
 import android.os.Process
