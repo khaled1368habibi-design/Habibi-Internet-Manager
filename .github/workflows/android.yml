@@ -13,9 +13,6 @@ permissions:
 jobs:
   debug-apk:
     runs-on: ubuntu-latest
-    env:
-      ANDROID_HOME: /usr/local/lib/android/sdk
-      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -24,10 +21,12 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - name: Install Android SDK packages
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Install Android platform
         run: |
-          SDKMANAGER="$(find \"$ANDROID_HOME/cmdline-tools\" -type f -name sdkmanager | head -n 1)"
-          test -n "$SDKMANAGER"
+          SDKMANAGER=$(echo "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | head -n 1)
+          test -x "$SDKMANAGER"
           yes | "$SDKMANAGER" --licenses || true
           "$SDKMANAGER" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
       - name: Set up Gradle
