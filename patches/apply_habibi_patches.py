@@ -66,7 +66,6 @@ object DailyUsageStore {
         val today = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
         if (store.getString(DAY_KEY, null) != today) {
             store.edit().clear().putString(DAY_KEY, today).apply()
-            previousSessionBytes.clear()
         }
     }
 }
