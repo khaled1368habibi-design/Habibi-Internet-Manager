@@ -29,6 +29,7 @@ jobs:
           git -C /tmp/app-throttler remote add origin https://github.com/RAN-GAN/app-throttler.git
           git -C /tmp/app-throttler fetch --depth 1 origin 19decc52bab7e7b41d548ffa4fa08db190bfd232
           git -C /tmp/app-throttler checkout --detach FETCH_HEAD
+          rm -rf app/src/main/java
           rsync -a --exclude='.git' --exclude='.github' --exclude='site' --exclude='README.md' /tmp/app-throttler/ ./
           find app -type f \( -name '*.kt' -o -name '*.xml' -o -name '*.kts' \) -print0 | xargs -0 sed -i \
             -e 's/com\.rangandale\.appthrottler/com.habibi.internetmanager/g' \
