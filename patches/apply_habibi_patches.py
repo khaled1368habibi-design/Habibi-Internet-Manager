@@ -47,7 +47,7 @@ object DailyUsageStore {
             val previous = previousSessionBytes[app.uid] ?: 0L
             val delta = (current - previous).coerceAtLeast(0L)
             if (delta > 0L) {
-                val key = "uid_\${app.uid}"
+                val key = "uid_${app.uid}"
                 edit.putLong(key, store.getLong(key, 0L) + delta)
                 changed = true
             }
