@@ -33,6 +33,7 @@ jobs:
           find app -type f \( -name '*.kt' -o -name '*.xml' -o -name '*.kts' \) -print0 | xargs -0 sed -i \
             -e 's/com\.rangandale\.appthrottler/com.habibi.internetmanager/g' \
             -e 's/App Throttler/مدیر اینترنت حبیبی/g'
+          python3 patches/apply_habibi_patches.py
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
