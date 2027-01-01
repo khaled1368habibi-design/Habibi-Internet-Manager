@@ -236,4 +236,11 @@ patch("presentation/ui/screens/AppListScreen.kt",
         )
         FlowRow(''')
 
+patch("vpn/ThrottleVpnService.kt",
+'''    private fun recordSessionSummary(startTimeMs: Long, profileName: String) {
+        val endTimeMs = System.currentTimeMillis()''',
+'''    private fun recordSessionSummary(startTimeMs: Long, profileName: String) {
+        DailyUsageStore.record(FlowRegistry.appTotals())
+        val endTimeMs = System.currentTimeMillis()''')
+
 print("Habibi daily quota and usage display patch applied.")
