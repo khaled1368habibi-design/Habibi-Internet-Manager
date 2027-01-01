@@ -34,10 +34,11 @@ jobs:
             -e 's/com\.rangandale\.appthrottler/com.habibi.internetmanager/g' \
             -e 's/App Throttler/مدیر اینترنت حبیبی/g'
 
-      - name: Install Android SDK
-        run: |
-          yes | sdkmanager --licenses || true
-          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
+          accept-android-sdk-licenses: true
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
